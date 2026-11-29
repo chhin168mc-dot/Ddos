@@ -15,6 +15,15 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Extract webhammer.py from tools.sh
+        run: |
+          # យក content រវាង PASTE_END ដំបូង និងទីពីរ
+          awk '/^cat > ~\/webhammer.py/{flag=1; next} /^PASTE_END/{flag=0} flag' tools.sh > webhammer.py
+          echo "--- first 5 lines ---"
+          head -5 webhammer.py
+          echo "--- size ---"
+          wc -l webhammer.py
+
       - name: Run webhammer
         run: |
           python3 webhammer.py -u https://angkordev.store/ --duration 21000 | tee wh.log
@@ -32,4 +41,4 @@ jobs:
             wh.log
             loot.txt
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 7: 
