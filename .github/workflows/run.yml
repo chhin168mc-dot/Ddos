@@ -2,8 +2,6 @@ name: Webhammer Runner
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "0 */6 * * *"   # រៀងរាល់ 6 ម៉ោង (មិនចាំបាច់ទេ — លុបចេញបាន)
 
 jobs:
   run:
@@ -11,34 +9,23 @@ jobs:
     timeout-minutes: 360
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Install webhammer.py
-        run: |
-          cat > ~/webhammer.py <<'PASTE_END'
-          PLACEHOLDER_WEBHAMMER_CONTENT
-          PASTE_END
-
       - name: Run webhammer
         run: |
-          python3 ~/webhammer.py -u https://angkordev.store/ | tee wh.log
+          python3 webhammer.py -u https://angkordev.store/ --duration 21000 | tee wh.log
         continue-on-error: true
 
-      - name: Show tail of log
+      - name: Tail log
         if: always()
-        run: |
-          echo "===== LAST 100 LINES OF wh.log ====="
-          tail -n 100 wh.log || true
+        run: tail -n 100 wh.log || true
 
-      - name: Upload loot + log
+      - uses: actions/upload-artifact@v4
         if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: webhammer-output
           path: |
