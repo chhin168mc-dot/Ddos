@@ -17,4 +17,4 @@ jobs:
           python-version: '3.x'
 
       - name: Run test script
-        run: python3 ~/webhammer.py -u https://angkordev.store/
+        run: python3 /webhammer.py -u https://angkordev.store/
