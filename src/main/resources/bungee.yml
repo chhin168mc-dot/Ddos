@@ -1,0 +1,6 @@
+# Premium Standalone Edition | Unlocked by Nguyendzvn
+name: nLogin
+version: 2.0.19
+main: com.nickuc.login.loader.nLoginBungeeLoader
+description: 'A practical, secure and friendly authentication plugin'
+author: NickUC
